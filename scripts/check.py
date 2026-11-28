@@ -2,8 +2,9 @@
 """Kontrola souborů rules-YYYY.json před zveřejněním.
 
 Ověří, že soubor je platný JSON, rok odpovídá názvu, každá hodnota s `source`
-odkazuje na existující zdroj a že se při změně obsahu zvýšila `version`
-(aplikace jinak změnu ignoruje).
+odkazuje na existující zdroj, vedle leží podpis `.sig` a že se při změně obsahu
+zvýšila `version` (aplikace jinak změnu ignoruje). Samotný podpis ověří
+`swift scripts/sign.swift verify` (jen na Macu) a aplikace.
 
 Použití: python3 scripts/check.py [git-ref pro porovnání verzí, výchozí HEAD]
 """
@@ -65,6 +66,17 @@ def check(path, ref):
         url = source.get("url") or ""
         if url and not url.startswith("https://"):
             errors.append(f"zdroj {source.get('id')!r}: URL musí být https")
+
+    sig = path.with_name(path.name + ".sig")
+    if not sig.exists():
+        errors.append("chybí podpis .sig (spusť swift scripts/sign.swift)")
+    else:
+        import base64, binascii
+        try:
+            if len(base64.b64decode(sig.read_text().strip(), validate=True)) != 64:
+                errors.append("podpis .sig nemá 64 bajtů")
+        except (binascii.Error, ValueError):
+            errors.append("podpis .sig není Base64")
 
     old = previous(ref, path.name)
     if old is not None and old != doc and isinstance(version, int):
