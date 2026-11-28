@@ -16,6 +16,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 NAME = re.compile(r"^rules-(\d{4})\.json$")
+# Stejné jako RuleSource.trustedHostSuffixes a meze v aplikaci (RulesValidation.swift).
+TRUSTED_HOSTS = ["gov.cz", "cssz.cz", "mfcr.cz", "financnisprava.cz", "mpsv.cz", "psp.cz", "zakonyprolidi.cz",
+                 "vzp.cz", "vozp.cz", "cpzp.cz", "ozp.cz", "zpskoda.cz", "zpmvcr.cz", "rbp-zp.cz", "szpcr.cz", "kancelarzp.cz"]
 
 
 def source_refs(node, path="$"):
@@ -64,8 +67,12 @@ def check(path, ref):
             errors.append(f"{where}: zdroj {ref_id!r} není v sources")
     for source in doc.get("sources", []):
         url = source.get("url") or ""
-        if url and not url.startswith("https://"):
-            errors.append(f"zdroj {source.get('id')!r}: URL musí být https")
+        if url:
+            from urllib.parse import urlparse
+            parsed = urlparse(url)
+            host = (parsed.hostname or "").lower()
+            if parsed.scheme != "https" or not any(host == h or host.endswith("." + h) for h in TRUSTED_HOSTS):
+                errors.append(f"zdroj {source.get('id')!r}: URL musí být https na doméně úřadu nebo pojišťovny")
 
     sig = path.with_name(path.name + ".sig")
     if not sig.exists():
