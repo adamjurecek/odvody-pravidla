@@ -1,0 +1,74 @@
+{
+  "year": 2026,
+  "version": 1,
+  "verifiedAt": "2026-11-28",
+  "periods": [
+    {
+      "validFrom": "2026-01-01",
+      "socialMinMain": { "amount": 5720, "source": "cssz-2026", "status": "inForce" },
+      "socialMinSecondary": { "amount": 1574, "source": "cssz-2026", "status": "inForce" },
+      "socialMinStarting": { "amount": 3575, "source": "cssz-2026", "status": "inForce" },
+      "healthMinMain": { "amount": 3306, "source": "vzp-2026", "status": "inForce" },
+      "healthMinSecondary": { "amount": 0, "source": "vzp-2026", "status": "inForce" },
+      "flatTaxBands": [
+        { "band": 1, "monthly": 9984, "social": null, "health": null, "tax": null, "source": "fs-pausal-2026-cerven", "status": "inForce" },
+        { "band": 2, "monthly": 16745, "social": 8191, "health": 3591, "tax": 4963, "source": "fs-pausal-2026", "status": "inForce" },
+        { "band": 3, "monthly": 27139, "social": 12527, "health": 5292, "tax": 9320, "source": "fs-pausal-2026", "status": "inForce" }
+      ]
+    },
+    {
+      "validFrom": "2026-07-01",
+      "socialMinMain": { "amount": 5005, "source": "cssz-zalohy-2026-07", "status": "inForce" },
+      "socialMinSecondary": { "amount": 1574, "source": "cssz-zalohy-2026-07", "status": "inForce" },
+      "socialMinStarting": { "amount": 3575, "source": "cssz-zalohy-2026-07", "status": "inForce" },
+      "healthMinMain": { "amount": 3306, "source": "vzp-2026", "status": "inForce" },
+      "healthMinSecondary": { "amount": 0, "source": "vzp-2026", "status": "inForce" },
+      "flatTaxBands": [
+        { "band": 1, "monthly": 9162, "social": 5756, "health": 3306, "tax": 100, "source": "fs-pausal-2026", "status": "inForce" },
+        { "band": 2, "monthly": 16745, "social": 8191, "health": 3591, "tax": 4963, "source": "fs-pausal-2026", "status": "inForce" },
+        { "band": 3, "monthly": 27139, "social": 12527, "health": 5292, "tax": 9320, "source": "fs-pausal-2026", "status": "inForce" }
+      ]
+    }
+  ],
+  "dueRules": {
+    "social": { "dayOfMonth": 31, "monthOffset": 0, "shift": "none", "sendByDay": 26, "source": "cssz-platba" },
+    "health": { "dayOfMonth": 8, "monthOffset": 1, "shift": "nextBusinessDay", "source": "vzp-2026" },
+    "flatTax": { "dayOfMonth": 20, "monthOffset": 0, "shift": "nextBusinessDay", "source": "fs-pausalni-splatnost" }
+  },
+  "incomeTaxAdvances": {
+    "semiannual": null,
+    "quarterly": null,
+    "shift": null,
+    "source": "fs-zalohy-dan"
+  },
+  "annualDeadlines": [
+    { "kind": "taxReturn", "date": null, "shift": null, "note": "elektronické podání", "source": "fs-terminy" },
+    { "kind": "overviewSocial", "after": { "kind": "taxReturn", "months": 1 }, "shift": null, "source": "cssz-prehled" },
+    { "kind": "overviewHealth", "after": { "kind": "taxReturn", "months": 1 }, "shift": null, "source": "zp-prehled" }
+  ],
+  "secondaryActivityThreshold": { "amount": 117521, "source": "cssz-2026", "status": "inForce" },
+  "changelog": [],
+  "healthInsurers": [
+    { "code": "111", "name": "Všeobecná zdravotní pojišťovna ČR", "source": "seznam-zp" },
+    { "code": "201", "name": "Vojenská zdravotní pojišťovna ČR", "source": "seznam-zp" },
+    { "code": "205", "name": "Česká průmyslová zdravotní pojišťovna", "source": "seznam-zp" },
+    { "code": "207", "name": "Oborová zdravotní pojišťovna zaměstnanců bank, pojišťoven a stavebnictví", "source": "seznam-zp" },
+    { "code": "209", "name": "Zaměstnanecká pojišťovna Škoda", "source": "seznam-zp" },
+    { "code": "211", "name": "Zdravotní pojišťovna ministerstva vnitra ČR", "source": "seznam-zp" },
+    { "code": "213", "name": "RBP, zdravotní pojišťovna", "source": "seznam-zp" }
+  ],
+  "sources": [
+    { "id": "cssz-2026", "title": "ČSSZ – přehled nejdůležitějších údajů pro sociální zabezpečení v roce 2026 (10. 12. 2025)", "url": "https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2026", "checkedAt": "2026-11-28" },
+    { "id": "cssz-zalohy-2026-07", "title": "ČSSZ – zálohy na důchodové pojištění od 1. 7. 2026", "url": "https://www.cssz.gov.cz/zalohy-na-pojistne-na-duchodove-pojisteni", "checkedAt": "2026-11-28" },
+    { "id": "cssz-platba", "title": "ČSSZ – záloha je splatná do posledního dne měsíce, za který se platí; příkaz doporučujeme zadat do 26. dne", "url": "https://www.cssz.gov.cz/osvc-duchodove-pojisteni-platba-pojistneho", "checkedAt": "2026-11-28" },
+    { "id": "cssz-prehled", "title": "ČSSZ – přehled o příjmech a výdajích OSVČ", "url": "", "checkedAt": null },
+    { "id": "vzp-2026", "title": "VZP – platby zdravotního pojištění v roce 2026 (minimální záloha, splatnost, vedlejší činnost bez záloh)", "url": "https://www.vzp.cz/o-nas/tiskove-centrum/otazky-tydne/platby-zdravotniho-pojisteni-v-roce-2026", "checkedAt": "2026-11-28" },
+    { "id": "zp-prehled", "title": "Zdravotní pojišťovny – přehled OSVČ", "url": "", "checkedAt": null },
+    { "id": "fs-pausal-2026", "title": "Finanční správa – paušální daň, výše záloh pro rok 2026", "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/pausalni-dan/obecne-informace", "checkedAt": "2026-11-28" },
+    { "id": "fs-pausal-2026-cerven", "title": "Finanční správa – 1. pásmo 9 984 Kč do června 2026, od července 9 162 Kč (tisková zpráva 23. 6. 2026)", "url": "https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2026/poplatnikum-v-prvnim-pasmu-pausalniho-rezimu-snizeni-zalohy", "checkedAt": "2026-11-28" },
+    { "id": "fs-pausalni-splatnost", "title": "Finanční správa – paušální záloha se platí do 20. dne měsíce; připadne-li na víkend, posouvá se na pondělí (tisková zpráva 10. 12. 2021)", "url": "https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2021/zmeny-v-placeni-pausalni-dane-na-rok", "checkedAt": "2026-11-28" },
+    { "id": "fs-zalohy-dan", "title": "Finanční správa – zálohy na daň z příjmů", "url": "", "checkedAt": null },
+    { "id": "fs-terminy", "title": "Finanční správa – termín daňového přiznání", "url": "", "checkedAt": null },
+    { "id": "seznam-zp", "title": "Seznam zdravotních pojišťoven", "url": "", "checkedAt": null }
+  ]
+}

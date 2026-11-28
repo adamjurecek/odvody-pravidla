@@ -1,6 +1,6 @@
 {
   "year": 2027,
-  "version": 1,
+  "version": 3,
   "verifiedAt": null,
   "periods": [
     {
@@ -8,8 +8,8 @@
       "socialMinMain": { "amount": null, "source": "cssz-zalohy" },
       "socialMinSecondary": { "amount": null, "source": "cssz-zalohy" },
       "socialMinStarting": { "amount": null, "source": "cssz-zalohy" },
-      "healthMinMain": { "amount": null, "source": "zp-zalohy" },
-      "healthMinSecondary": { "amount": null, "source": "zp-zalohy" },
+      "healthMinMain": { "amount": 3488, "source": "zp-zalohy", "status": "approved" },
+      "healthMinSecondary": { "amount": 0, "source": "vzp-vedlejsi", "status": "inForce" },
       "flatTaxBands": [
         { "band": 1, "monthly": null, "social": null, "health": null, "tax": null, "source": "fs-pausalni-dan",
           "eetOff": { "amount": null, "source": "fs-pausalni-dan" } },
@@ -19,9 +19,9 @@
     }
   ],
   "dueRules": {
-    "social": { "dayOfMonth": null, "monthOffset": null, "shift": null, "source": "cssz-zalohy" },
-    "health": { "dayOfMonth": null, "monthOffset": null, "shift": null, "source": "zp-zalohy" },
-    "flatTax": { "dayOfMonth": null, "monthOffset": null, "shift": null, "source": "fs-pausalni-dan" }
+    "social": { "dayOfMonth": 31, "monthOffset": 0, "shift": "none", "sendByDay": 26, "source": "cssz-platba" },
+    "health": { "dayOfMonth": 8, "monthOffset": 1, "shift": "nextBusinessDay", "source": "zp-zalohy" },
+    "flatTax": { "dayOfMonth": 20, "monthOffset": 0, "shift": "nextBusinessDay", "source": "fs-pausalni-splatnost" }
   },
   "incomeTaxAdvances": {
     "semiannual": null,
@@ -51,10 +51,13 @@
   ],
   "sources": [
     { "id": "cssz-zalohy", "title": "ČSSZ – zálohy na důchodové pojištění OSVČ", "url": "", "checkedAt": null },
+    { "id": "cssz-platba", "title": "ČSSZ – záloha je splatná do posledního dne měsíce, za který se platí; příkaz doporučujeme zadat do 26. dne", "url": "https://www.cssz.gov.cz/osvc-duchodove-pojisteni-platba-pojistneho", "checkedAt": "2026-11-28" },
     { "id": "cssz-prehled", "title": "ČSSZ – přehled o příjmech a výdajích OSVČ", "url": "", "checkedAt": null },
-    { "id": "zp-zalohy", "title": "Zdravotní pojišťovny – zálohy OSVČ", "url": "", "checkedAt": null },
+    { "id": "zp-zalohy", "title": "OZP – sazby pojistného pro rok 2027 (minimální záloha OSVČ a splatnost)", "url": "https://www.ozp.cz/pro-platce/samoplatce/sazby-pojistneho", "checkedAt": "2026-11-28" },
+    { "id": "vzp-vedlejsi", "title": "VZP – OSVČ s vedlejší činností nemusí dodržet minimální vyměřovací základ ani platit měsíční zálohy", "url": "https://www.vzp.cz/o-nas/tiskove-centrum/otazky-tydne/platby-zdravotniho-pojisteni-v-roce-2026", "checkedAt": "2026-11-28" },
     { "id": "zp-prehled", "title": "Zdravotní pojišťovny – přehled OSVČ", "url": "", "checkedAt": null },
     { "id": "fs-pausalni-dan", "title": "Finanční správa – paušální daň", "url": "", "checkedAt": null },
+    { "id": "fs-pausalni-splatnost", "title": "Finanční správa – paušální záloha se platí do 20. dne měsíce; připadne-li na víkend, posouvá se na pondělí (tisková zpráva 10. 12. 2021)", "url": "https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2021/zmeny-v-placeni-pausalni-dane-na-rok", "checkedAt": "2026-11-28" },
     { "id": "fs-zalohy-dan", "title": "Finanční správa – zálohy na daň z příjmů", "url": "", "checkedAt": null },
     { "id": "fs-terminy", "title": "Finanční správa – termín daňového přiznání", "url": "", "checkedAt": null },
     { "id": "seznam-zp", "title": "Seznam zdravotních pojišťoven", "url": "", "checkedAt": null }
