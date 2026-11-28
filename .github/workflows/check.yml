@@ -1,0 +1,26 @@
+name: Kontrola pravidel
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Kontrola rules-YYYY.json
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/check.py "origin/${{ github.base_ref }}"
+          elif git rev-parse -q --verify HEAD~1 >/dev/null; then
+            python3 scripts/check.py HEAD~1
+          else
+            python3 scripts/check.py
+          fi

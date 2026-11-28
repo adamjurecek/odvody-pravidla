@@ -1,0 +1,62 @@
+{
+  "year": 2027,
+  "version": 1,
+  "verifiedAt": null,
+  "periods": [
+    {
+      "validFrom": "2027-01-01",
+      "socialMinMain": { "amount": null, "source": "cssz-zalohy" },
+      "socialMinSecondary": { "amount": null, "source": "cssz-zalohy" },
+      "socialMinStarting": { "amount": null, "source": "cssz-zalohy" },
+      "healthMinMain": { "amount": null, "source": "zp-zalohy" },
+      "healthMinSecondary": { "amount": null, "source": "zp-zalohy" },
+      "flatTaxBands": [
+        { "band": 1, "monthly": null, "social": null, "health": null, "tax": null, "source": "fs-pausalni-dan",
+          "eetOff": { "amount": null, "source": "fs-pausalni-dan" } },
+        { "band": 2, "monthly": null, "social": null, "health": null, "tax": null, "source": "fs-pausalni-dan" },
+        { "band": 3, "monthly": null, "social": null, "health": null, "tax": null, "source": "fs-pausalni-dan" }
+      ]
+    }
+  ],
+  "dueRules": {
+    "social": { "dayOfMonth": null, "monthOffset": null, "shift": null, "source": "cssz-zalohy" },
+    "health": { "dayOfMonth": null, "monthOffset": null, "shift": null, "source": "zp-zalohy" },
+    "flatTax": { "dayOfMonth": null, "monthOffset": null, "shift": null, "source": "fs-pausalni-dan" }
+  },
+  "incomeTaxAdvances": {
+    "semiannual": null,
+    "quarterly": null,
+    "shift": null,
+    "source": "fs-zalohy-dan"
+  },
+  "annualDeadlines": [
+    { "kind": "taxReturn", "date": null, "shift": null, "note": "elektronické podání", "source": "fs-terminy" },
+    { "kind": "overviewSocial", "after": { "kind": "taxReturn", "months": 1 }, "shift": null, "source": "cssz-prehled" },
+    { "kind": "overviewHealth", "after": { "kind": "taxReturn", "months": 1 }, "shift": null, "source": "zp-prehled" }
+  ],
+  "secondaryActivityThreshold": { "amount": null, "source": "cssz-zalohy" },
+  "startingRelief": {
+    "zeroAdvances": { "requiredGapYears": null, "yearsIncludingStart": null, "source": "cssz-zalohy" },
+    "reducedBase": { "requiredGapYears": null, "yearsIncludingStart": null, "activities": ["main"], "source": "cssz-zalohy" }
+  },
+  "changelog": [],
+  "healthInsurers": [
+    { "code": "111", "name": "Všeobecná zdravotní pojišťovna ČR", "source": "seznam-zp" },
+    { "code": "201", "name": "Vojenská zdravotní pojišťovna ČR", "source": "seznam-zp" },
+    { "code": "205", "name": "Česká průmyslová zdravotní pojišťovna", "source": "seznam-zp" },
+    { "code": "207", "name": "Oborová zdravotní pojišťovna zaměstnanců bank, pojišťoven a stavebnictví", "source": "seznam-zp" },
+    { "code": "209", "name": "Zaměstnanecká pojišťovna Škoda", "source": "seznam-zp" },
+    { "code": "211", "name": "Zdravotní pojišťovna ministerstva vnitra ČR", "source": "seznam-zp" },
+    { "code": "213", "name": "RBP, zdravotní pojišťovna", "source": "seznam-zp" }
+  ],
+  "sources": [
+    { "id": "cssz-zalohy", "title": "ČSSZ – zálohy na důchodové pojištění OSVČ", "url": "", "checkedAt": null },
+    { "id": "cssz-prehled", "title": "ČSSZ – přehled o příjmech a výdajích OSVČ", "url": "", "checkedAt": null },
+    { "id": "zp-zalohy", "title": "Zdravotní pojišťovny – zálohy OSVČ", "url": "", "checkedAt": null },
+    { "id": "zp-prehled", "title": "Zdravotní pojišťovny – přehled OSVČ", "url": "", "checkedAt": null },
+    { "id": "fs-pausalni-dan", "title": "Finanční správa – paušální daň", "url": "", "checkedAt": null },
+    { "id": "fs-zalohy-dan", "title": "Finanční správa – zálohy na daň z příjmů", "url": "", "checkedAt": null },
+    { "id": "fs-terminy", "title": "Finanční správa – termín daňového přiznání", "url": "", "checkedAt": null },
+    { "id": "seznam-zp", "title": "Seznam zdravotních pojišťoven", "url": "", "checkedAt": null }
+  ]
+}
