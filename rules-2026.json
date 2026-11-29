@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "version": 1,
-  "verifiedAt": "2026-11-28",
+  "version": 2,
+  "verifiedAt": "2026-11-29",
   "periods": [
     {
       "validFrom": "2026-01-01",
@@ -47,6 +47,10 @@
     { "kind": "overviewHealth", "after": { "kind": "taxReturn", "months": 1 }, "shift": null, "source": "zp-prehled" }
   ],
   "secondaryActivityThreshold": { "amount": 117521, "source": "cssz-2026", "status": "inForce" },
+  "startingRelief": {
+    "zeroAdvances": { "requiredGapYears": 5, "yearsIncludingStart": 2, "source": "cssz-zalohy-2026-07" },
+    "reducedBase": { "requiredGapYears": 20, "yearsIncludingStart": 3, "activities": ["main"], "source": "cssz-zalohy-2026-07" }
+  },
   "changelog": [],
   "healthInsurers": [
     { "code": "111", "name": "Všeobecná zdravotní pojišťovna ČR", "source": "seznam-zp" },
@@ -59,7 +63,7 @@
   ],
   "sources": [
     { "id": "cssz-2026", "title": "ČSSZ – přehled nejdůležitějších údajů pro sociální zabezpečení v roce 2026 (10. 12. 2025)", "url": "https://www.cssz.gov.cz/-/prehled-nejdulezitejsich-udaju-pro-socialni-zabezpeceni-v-roce-2026", "checkedAt": "2026-11-28" },
-    { "id": "cssz-zalohy-2026-07", "title": "ČSSZ – zálohy na důchodové pojištění od 1. 7. 2026", "url": "https://www.cssz.gov.cz/zalohy-na-pojistne-na-duchodove-pojisteni", "checkedAt": "2026-11-28" },
+    { "id": "cssz-zalohy-2026-07", "title": "ČSSZ – zálohy na důchodové pojištění od 1. 7. 2026; začínající OSVČ: předpis 0 Kč (5 let bez SVČ, rok zahájení a následující), snížená záloha (20 let bez SVČ, hlavní činnost, rok zahájení a 2 následující)", "url": "https://www.cssz.gov.cz/zalohy-na-pojistne-na-duchodove-pojisteni", "checkedAt": "2026-11-29" },
     { "id": "cssz-platba", "title": "ČSSZ – záloha je splatná do posledního dne měsíce, za který se platí; příkaz doporučujeme zadat do 26. dne", "url": "https://www.cssz.gov.cz/osvc-duchodove-pojisteni-platba-pojistneho", "checkedAt": "2026-11-28" },
     { "id": "cssz-prehled", "title": "ČSSZ – přehled o příjmech a výdajích OSVČ", "url": "", "checkedAt": null },
     { "id": "vzp-2026", "title": "VZP – platby zdravotního pojištění v roce 2026 (minimální záloha, splatnost, vedlejší činnost bez záloh)", "url": "https://www.vzp.cz/o-nas/tiskove-centrum/otazky-tydne/platby-zdravotniho-pojisteni-v-roce-2026", "checkedAt": "2026-11-28" },
