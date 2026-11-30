@@ -1,7 +1,7 @@
 {
   "year": 2026,
-  "version": 2,
-  "verifiedAt": "2026-11-29",
+  "version": 3,
+  "verifiedAt": "2026-11-30",
   "periods": [
     {
       "validFrom": "2026-01-01",
@@ -10,6 +10,7 @@
       "socialMinStarting": { "amount": 3575, "source": "cssz-2026", "status": "inForce" },
       "healthMinMain": { "amount": 3306, "source": "vzp-2026", "status": "inForce" },
       "healthMinSecondary": { "amount": 0, "source": "vzp-2026", "status": "inForce" },
+      "sicknessMin": { "amount": 243, "source": "cssz-2026", "status": "inForce" },
       "flatTaxBands": [
         { "band": 1, "monthly": 9984, "social": null, "health": null, "tax": null, "source": "fs-pausal-2026-cerven", "status": "inForce" },
         { "band": 2, "monthly": 16745, "social": 8191, "health": 3591, "tax": 4963, "source": "fs-pausal-2026", "status": "inForce" },
@@ -23,6 +24,7 @@
       "socialMinStarting": { "amount": 3575, "source": "cssz-zalohy-2026-07", "status": "inForce" },
       "healthMinMain": { "amount": 3306, "source": "vzp-2026", "status": "inForce" },
       "healthMinSecondary": { "amount": 0, "source": "vzp-2026", "status": "inForce" },
+      "sicknessMin": { "amount": 243, "source": "cssz-2026", "status": "inForce" },
       "flatTaxBands": [
         { "band": 1, "monthly": 9162, "social": 5756, "health": 3306, "tax": 100, "source": "fs-pausal-2026", "status": "inForce" },
         { "band": 2, "monthly": 16745, "social": 8191, "health": 3591, "tax": 4963, "source": "fs-pausal-2026", "status": "inForce" },
@@ -33,7 +35,8 @@
   "dueRules": {
     "social": { "dayOfMonth": 31, "monthOffset": 0, "shift": "none", "sendByDay": 26, "source": "cssz-platba" },
     "health": { "dayOfMonth": 8, "monthOffset": 1, "shift": "nextBusinessDay", "source": "vzp-2026" },
-    "flatTax": { "dayOfMonth": 20, "monthOffset": 0, "shift": "nextBusinessDay", "source": "fs-pausalni-splatnost" }
+    "flatTax": { "dayOfMonth": 20, "monthOffset": 0, "shift": "nextBusinessDay", "source": "fs-pausalni-splatnost" },
+    "sickness": { "dayOfMonth": 31, "monthOffset": 0, "shift": "none", "source": "cssz-nemocenske-splatnost" }
   },
   "incomeTaxAdvances": {
     "semiannual": null,
@@ -52,6 +55,20 @@
     "reducedBase": { "requiredGapYears": 20, "yearsIncludingStart": 3, "activities": ["main"], "source": "cssz-zalohy-2026-07" }
   },
   "changelog": [],
+  "vat": {
+    "returnDue": { "dayOfMonth": 25, "monthOffset": 1, "shift": "nextBusinessDay", "source": "dr-lhuta-priznani" },
+    "paymentSource": "dr-splatnost",
+    "controlStatementSource": "dph-kontrolni-hlaseni",
+    "summaryStatementDue": { "dayOfMonth": 25, "monthOffset": 1, "shift": "nextBusinessDay", "source": "dph-souhrnne-hlaseni" },
+    "summaryQuarterlySource": "dph-souhrnne-hlaseni",
+    "identifiedPersonSource": "dph-identifikovana-osoba",
+    "calendarSource": "fs-kalendar-dph"
+  },
+  "startingNotices": {
+    "social": { "days": 15, "source": "cssz-oznameni-zahajeni" },
+    "health": { "days": 8, "source": "zp-oznameni-zahajeni" },
+    "flatTaxEntry": { "generalDeadline": { "month": 1, "day": 10 }, "source": "zdp-pausal-vstup", "noticesSource": "zdp-pausal-oznameni" }
+  },
   "healthInsurers": [
     { "code": "111", "name": "Všeobecná zdravotní pojišťovna ČR", "source": "seznam-zp" },
     { "code": "201", "name": "Vojenská zdravotní pojišťovna ČR", "source": "seznam-zp" },
@@ -73,6 +90,17 @@
     { "id": "fs-pausalni-splatnost", "title": "Finanční správa – paušální záloha se platí do 20. dne měsíce; připadne-li na víkend, posouvá se na pondělí (tisková zpráva 10. 12. 2021)", "url": "https://financnisprava.gov.cz/cs/financni-sprava/media-a-verejnost/tiskove-zpravy-gfr/tiskove-zpravy-2021/zmeny-v-placeni-pausalni-dane-na-rok", "checkedAt": "2026-11-28" },
     { "id": "fs-zalohy-dan", "title": "Finanční správa – zálohy na daň z příjmů", "url": "", "checkedAt": null },
     { "id": "fs-terminy", "title": "Finanční správa – termín daňového přiznání", "url": "", "checkedAt": null },
-    { "id": "seznam-zp", "title": "Seznam zdravotních pojišťoven", "url": "", "checkedAt": null }
+    { "id": "seznam-zp", "title": "Seznam zdravotních pojišťoven", "url": "", "checkedAt": null },
+    { "id": "cssz-oznameni-zahajeni", "title": "Zákon 582/1991 Sb., § 48 odst. 1 písm. a) a odst. 4: OSVČ oznámí ČSSZ zahájení činnosti nejpozději do 15 dnů; živnostník může přes živnostenský úřad (§ 48d)", "url": "https://www.zakonyprolidi.cz/cs/1991-582", "checkedAt": "2026-11-30" },
+    { "id": "zp-oznameni-zahajeni", "title": "Zákon 48/1997 Sb., § 10 odst. 3: OSVČ oznámí zahájení zdravotní pojišťovně nejpozději do osmi dnů; živnostník splní i oznámením živnostenskému úřadu", "url": "https://www.zakonyprolidi.cz/cs/1997-48", "checkedAt": "2026-11-30" },
+    { "id": "zdp-pausal-vstup", "title": "Zákon o daních z příjmů, § 38lc odst. 1 a 2: oznámení o vstupu do paušálního režimu do 10. dne období; kdo zahajuje činnost později, do dne zahájení", "url": "https://www.zakonyprolidi.cz/cs/1992-586", "checkedAt": "2026-11-30" },
+    { "id": "zdp-pausal-oznameni", "title": "Zákon o daních z příjmů, § 2a odst. 1 písm. d): oznámení o zahájení ČSSZ a zdravotní pojišťovně nejpozději v poslední den lhůty pro oznámení o vstupu do paušálního režimu", "url": "https://www.zakonyprolidi.cz/cs/1992-586", "checkedAt": "2026-11-30" },
+    { "id": "cssz-nemocenske-splatnost", "title": "Zákon o pojistném na sociální zabezpečení (589/1992 Sb.), § 14c odst. 2: pojistné na nemocenské pojištění OSVČ za kalendářní měsíc je splatné od prvního do posledního dne měsíce, za který se platí", "url": "https://www.zakonyprolidi.cz/cs/1992-589", "checkedAt": "2026-11-30" },
+    { "id": "dr-lhuta-priznani", "title": "Daňový řád, § 136 odst. 4: přiznání za zdaňovací období kratší než rok se podává do 25 dnů po jeho uplynutí; § 33 odst. 4: připadne-li poslední den lhůty na sobotu, neděli nebo svátek, je jím nejblíže následující pracovní den", "url": "https://www.zakonyprolidi.cz/cs/2009-280", "checkedAt": "2026-11-30" },
+    { "id": "dr-splatnost", "title": "Daňový řád, § 135 odst. 3: daň je splatná v poslední den lhůty pro podání řádného daňového tvrzení", "url": "https://www.zakonyprolidi.cz/cs/2009-280", "checkedAt": "2026-11-30" },
+    { "id": "dph-kontrolni-hlaseni", "title": "Zákon o DPH, § 101e odst. 2: plátce, který je fyzickou osobou, podává kontrolní hlášení ve lhůtě pro podání daňového přiznání", "url": "https://www.zakonyprolidi.cz/cs/2004-235", "checkedAt": "2026-11-30" },
+    { "id": "dph-souhrnne-hlaseni", "title": "Zákon o DPH, § 102 odst. 5 a 6: souhrnné hlášení do 25 dnů po skončení měsíce; kdo poskytuje jen služby podle § 9 odst. 1, podává ho ve lhůtě pro podání přiznání (čtvrtletní plátce tedy za čtvrtletí)", "url": "https://www.zakonyprolidi.cz/cs/2004-235", "checkedAt": "2026-11-30" },
+    { "id": "dph-identifikovana-osoba", "title": "Zákon o DPH, § 101 odst. 5: nevznikla-li identifikované osobě ve zdaňovacím období povinnost přiznat daň, nesděluje to správci daně (přiznání se za takový měsíc nepodává)", "url": "https://www.zakonyprolidi.cz/cs/2004-235", "checkedAt": "2026-11-30" },
+    { "id": "fs-kalendar-dph", "title": "Finanční správa – daňový kalendář: přiznání, splatnost, kontrolní a souhrnné hlášení k DPH vždy 25. den, o víkendu a svátku následující pracovní den", "url": "https://financnisprava.gov.cz/cs/dane/dane/dan-z-prijmu/fyzicke-osoby/obecne-informace/danovy-kalendar", "checkedAt": "2026-11-30" }
   ]
 }
